@@ -15,6 +15,28 @@ a {
   color: #00B7FF;
 }
 
+/*Define button colors in theme specific stylesheets*/
+button {
+  border: none;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover {
+  border: none;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
 .present:hover {
   /* Start the shake animation and make the animation last for 0.5 seconds */
   animation: shake 0.5s;
@@ -58,7 +80,7 @@ a {
 }
 
 .fade-animation{
-  animation: fadeOut 1s;
+  animation: fadeOut 500ms;
 }
 
 @keyframes fadeOut {
@@ -69,4 +91,17 @@ a {
   80%{transform: translate(0px, 50px); opacity:  0.2}
   100%{transform: translate(0px, 60px); opacity:  0.01}
 
+}
+
+.fade-in-up{
+  animation: fadeInUp 250ms forwards;
+}
+
+@keyframes fadeInUp {
+  0%{transform: translate(0, -20px); opacity: 0.01}
+  20%{transform: translate(0, -40px); opacity: 0.2}
+  40%{transform: translate(0, -60px); opacity: 0.4}
+  60%{transform: translate(0, -80px); opacity: 0.6}
+  80%{transform: translate(0, -100px); opacity: 0.8}
+  100%{transform: translate(0, -120px); opacity: 1}
 }
