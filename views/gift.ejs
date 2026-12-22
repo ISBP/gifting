@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>You've got a gift!</title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <%- include(theme); -%>
+
+</head>
+<body>
+    <h1>You've received a gift from <%= gifter%>!</h1>
+    <p>Click the present to claim it!</p>
+    <div class="present">
+        <img id="top" onclick="openPresent()" src="images/prestop.png" alt="Gift!" width="300px"/><br>
+        <img onclick="openPresent()" id="bottom" style="margin-top: -10px" src="images/presbottom.png" alt="Gift!" width="300px"/>
+    </div>
+
+    <script>
+        let presentTop = document.getElementById("top");
+        let presentBottom = document.getElementById("bottom")
+        presentTop.addEventListener("click", topFly);
+
+        function openPresent(){
+            console.log("hi")
+            topFly();
+            bottomFade();
+            setTimeout(() => {
+                loadGift();
+            }, 899);
+        }
+
+        function topFly() {
+            presentTop.classList.remove("present")
+
+            presentTop.classList.add("launch-animation");
+
+            setTimeout(() => {
+                presentTop.classList.remove("launch-animation");
+                presentTop.style.opacity = 0.01;
+            }, 300);
+            setTimeout(() => {
+                presentBottom.style.display = "none";
+            }, 900);
+        }
+
+        function bottomFade()
+        {
+            presentBottom.classList.remove("present")
+
+            presentBottom.classList.add("fade-animation")
+            setTimeout(() => {
+                presentBottom.classList.remove("fade-animation");
+                presentBottom.style.display = "none";
+            }, 900);
+        }
+
+        function loadGift()
+        {
+            document.getElementsByClassName("present").innerHTML
+             += `<img src="<%=giftImage%>" alt="Present Image"/>`;
+        }
+    </script>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
