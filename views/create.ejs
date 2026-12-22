@@ -1,0 +1,23 @@
+<html>
+    <head>
+        <link rel='stylesheet' href='/stylesheets/style.css' />
+        <link rel='stylesheet' href='/stylesheets/create.css' />
+    </head>
+    <body>
+    <form action="/api/generate-link">
+        <label for="Gifter">Gifter*:</label><br>
+        <input type="text" id="Gifter" name="Gifter" required><br>
+        <label for="Recipient">Recipient's Name*:</label><br>
+        <input type="text" id="Recipient" name="Recipient" required><br>
+        <label for="GiftLogo">Gift Logo (Link):</label><br>
+        <input type="text" id="GiftLogo" name="GiftLogo"><br>
+        <label for="Link">Link:</label><br>
+        <input type="text" id="Link" name="Link"><br>
+        <label for="Code">Code:</label><br>
+        <input type="text" id="Code" name="Code"><br>
+        <label for="Message">Message*:</label><br>
+        <textarea  id="Message" name="Message" required> </textarea><br>
+        <input type="submit" value="Submit">
+    </form>
+    </body>
+</html>
