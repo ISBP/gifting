@@ -13,6 +13,7 @@
         <img id="top" onclick="openPresent()" src="images/prestop.png" alt="Gift!" width="300px"/><br>
         <img onclick="openPresent()" id="bottom" style="margin-top: -10px" src="images/presbottom.png" alt="Gift!" width="300px"/>
     </div>
+    <img src="<%=giftImage%>" alt="Gift Image" id="gift-image" style="padding-top: 150px" hidden/>
 
     <script>
         let presentTop = document.getElementById("top");
@@ -38,7 +39,7 @@
                 presentTop.style.opacity = 0.01;
             }, 300);
             setTimeout(() => {
-                presentBottom.style.display = "none";
+                presentTop.style.display = "none";
             }, 900);
         }
 
@@ -50,13 +51,20 @@
             setTimeout(() => {
                 presentBottom.classList.remove("fade-animation");
                 presentBottom.style.display = "none";
-            }, 900);
+            }, 500);
         }
 
-        function loadGift()
+        async function loadGift()
         {
-            document.getElementsByClassName("present").innerHTML
-             += `<img src="<%=giftImage%>" alt="Present Image"/>`;
+            const giftImage = document.getElementById("gift-image");
+            giftImage.removeAttribute("hidden")
+            giftImage.classList.add("fade-in-up")
+            await sleep(250);
+        }
+
+        async function sleep(ms)
+        {
+            return new Promise((resolve)=>setTimeout(resolve, ms));
         }
     </script>
 
