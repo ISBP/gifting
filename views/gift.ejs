@@ -13,10 +13,13 @@
         <img id="top" onclick="openPresent()" src="images/ptop-2.png" alt="Gift!" width="300px"/><br>
         <img onclick="openPresent()" id="bottom" style="margin-top: -215px" src="images/pbottom-2.png" alt="Gift!" width="300px"/>
     </div>
-    <img src="<%=giftImage%>" alt="Gift Image" id="gift-image" style="padding-top: 150px" width="400px" hidden/>
+    <div class="gift">
+    <img src="<%=giftImage%>" alt="Gift Image" id="gift-image" style="padding-top: 150px" width="400px" hidden/><br>
+
     <a id="link" href="<%=link%>" hidden>Click me to open!</a>
     <p id="claim" hidden>Claim Code: <code><%=code%></code></p>
     <p id="message" hidden><%=message%></p>
+    </div>
     <script>
         let presentTop = document.getElementById("top");
         let presentBottom = document.getElementById("bottom")

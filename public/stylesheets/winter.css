@@ -5,3 +5,6 @@ body{
 div.present{
     width: auto;
 }
+div.gift{
+    font-size: 25px;
+}
