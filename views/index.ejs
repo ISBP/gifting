@@ -8,7 +8,23 @@
   <body>
     <h1>Gifter!</h1>
     <p>Create, send, and open online gifts!</p>
-    <button>Create a gift!</button>
-    <button>Open a gift!</button>
+    <button onclick="createGift()">Create a gift!</button>
+    <button onclick="openGift()">Open last gift!</button>
+  <script>
+    function createGift()
+    {
+      window.location.replace("/create-gift");
+    }
+
+    function openGift()
+    {
+
+      if(!document.cookie.includes("token"))
+      {
+         return window.alert("You don't have a gift saved! Open one to save it.")
+      }
+      window.location.replace("/gift")
+    }
+  </script>
   </body>
 </html>
