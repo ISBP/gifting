@@ -1,0 +1,2 @@
+SECRET="A secure secret here (For generating JWTs)"
+URL="https://example.com (Used for copying generated links)"
