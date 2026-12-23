@@ -13,15 +13,16 @@
         <img id="top" onclick="openPresent()" src="images/ptop-2.png" alt="Gift!" width="300px"/><br>
         <img onclick="openPresent()" id="bottom" style="margin-top: -215px" src="images/pbottom-2.png" alt="Gift!" width="300px"/>
     </div>
-    <img src="<%=giftImage%>" alt="Gift Image" id="gift-image" style="padding-top: 150px" hidden/>
-
+    <img src="<%=giftImage%>" alt="Gift Image" id="gift-image" style="padding-top: 150px" width="400px" hidden/>
+    <a id="link" href="<%=link%>" hidden>Click me to open!</a>
+    <p id="claim" hidden>Claim Code: <code><%=code%></code></p>
+    <p id="message" hidden><%=message%></p>
     <script>
         let presentTop = document.getElementById("top");
         let presentBottom = document.getElementById("bottom")
         presentTop.addEventListener("click", topFly);
 
         function openPresent(){
-            console.log("hi")
             topFly();
             bottomFade();
             setTimeout(() => {
@@ -60,6 +61,18 @@
             giftImage.removeAttribute("hidden")
             giftImage.classList.add("fade-in-up")
             await sleep(250);
+            if("<%=link%>".length !== 0)
+            {
+                document.getElementById("link").removeAttribute("hidden")
+            }
+            if("<%=message%>".length !== 0)
+            {
+                document.getElementById("message").removeAttribute("hidden")
+            }
+            if("<%=code%>".length !== 0)
+            {
+                document.getElementById("code").removeAttribute("hidden")
+            }
         }
 
         async function sleep(ms)

@@ -33,7 +33,10 @@ router.get('/gift', function(req, res, next) {
   res.render('gift', {
     theme: 'winter',
     gifter: decoded.Gifter,
-    giftImage: decoded.GiftLogo
+    giftImage: decoded.GiftLogo,
+    link: decoded.Link,
+    code: decoded.Code,
+    message: decoded.Message
   });
 });
 
