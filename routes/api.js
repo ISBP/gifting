@@ -17,8 +17,9 @@ router.get('/generate-link', function(req, res, next) {
     "Message": req.query.Message.trim()
   }
 
-
-  res.send("https://gift.pbsi.xyz/gift?token="+JWT.sign(json, secret, {expiresIn: '7d'}));
+  let link =  process.env.URL + "/gift?token="+JWT.sign(json, secret, {expiresIn: '7d'});
+  console.log(link)
+  res.render('generated', {'link': link});
 });
 
 router.get('/authenticate', function(req, res, next) {

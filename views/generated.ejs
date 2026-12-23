@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gifter - Build simple online gifts!</title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <link rel='stylesheet' href='/stylesheets/index.css' />
+</head>
+<body>
+<h1>Your link has been generated!</h1>
+<p style="color: green" hidden id="copied">Copied to your clipboard!</p>
+<button onclick="copyLink()" id="copy">Copy Link!</button>
+<script>
+    function copyLink()
+    {
+        navigator.clipboard.writeText("<%=link%>");
+        document.getElementById("copied").removeAttribute("hidden")
+        document.getElementById("copy").innerText = "Copied!";
+        setTimeout(() => {
+            document.getElementById("copied").setAttribute("hidden", "hidden")
+            document.getElementById("copy").innerText = "Copy Link!";
+        }, 500);
+    }
+
+</script>
+</body>
+</html>
