@@ -13,11 +13,19 @@ router.get('/create-gift', function(req, res, next) {
 });
 
 router.get('/gift', function(req, res, next) {
+  let token = req.query.token ?? req.cookies.token
   let decoded;
   try{
-    decoded = JWT.verify(req.query.token, secret)
+    decoded = JWT.verify(token, secret)
+    console.log(decoded)
+    if(decoded.Password !== "" && req.cookies.password !== decoded.Password)
+    {
+      res.cookie("token", req.query.token)
+      return res.render('auth', {'error' : ''})
+    }
   }catch (err)
   {
+    console.log(err)
     return res.render('failed', {error: "Invalid token!", fullError: "The token passed either is invalid or doesn't exist!"})
   }
 

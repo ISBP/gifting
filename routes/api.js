@@ -21,4 +21,18 @@ router.get('/generate-link', function(req, res, next) {
   res.send("https://gift.pbsi.xyz/gift?token="+JWT.sign(json, secret, {expiresIn: '7d'}));
 });
 
+router.get('/authenticate', function(req, res, next) {
+  let token = req.query.token ?? req.cookies.token;
+
+  try{
+    let decoded = JWT.decode(token, secret)
+    if(decoded.Password === req.query.Password){
+      res.cookie("password", req.query.Password)
+      return res.redirect('/gift')
+    }else{return res.render('auth', {'error' : "Invalid password!"})}
+  }catch (e) {
+    return res.render('auth', {'error' : "An error has occurred!"});
+  }
+});
+
 module.exports = router;

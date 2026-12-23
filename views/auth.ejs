@@ -1,0 +1,16 @@
+<html>
+<head>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+    <link rel='stylesheet' href='/stylesheets/create.css' />
+    <title>Password Required!</title>
+</head>
+<body>
+<h1>The gift you received requires a password!</h1>
+<h2 style="color: red"><%= error%></h2>
+<form action="/api/authenticate">
+    <label for="Password">Password*:</label><br>
+    <input type="password" id="Password" name="Password" required><br>
+    <input type="submit" value="Submit">
+</form>
+</body>
+</html>
