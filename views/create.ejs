@@ -2,8 +2,12 @@
     <head>
         <link rel='stylesheet' href='/stylesheets/style.css' />
         <link rel='stylesheet' href='/stylesheets/create.css' />
+        <link rel='stylesheet' href='/stylesheets/index.css' />
+
     </head>
     <body>
+    <h1>Create a gift!</h1>
+    <p>Populate the form values to create a virtual gift!</p>
     <form action="/api/generate-link">
         <label for="Gifter">Gifter*:</label><br>
         <input type="text" id="Gifter" name="Gifter" required><br>
@@ -13,13 +17,13 @@
         <input type="text" id="GiftLogo" name="GiftLogo"><br>
         <label for="Link">Link:</label><br>
         <input type="text" id="Link" name="Link"><br>
-        <label for="Code">Code:</label><br>
+        <label for="Code">Card Number:</label><br>
         <input type="text" id="Code" name="Code"><br>
         <label for="Password">Password:</label><br>
         <input type="text" id="Password" name="Password"><br>
         <label for="Message">Message*:</label><br>
         <textarea  id="Message" name="Message" required> </textarea><br>
-        <input type="submit" value="Submit">
+        <input style="padding: 5px; border-radius: 5px; margin-top: 10px; cursor: pointer" type="submit" value="Submit">
     </form>
     </body>
 </html>

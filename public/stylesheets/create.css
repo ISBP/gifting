@@ -3,3 +3,7 @@ input[type=text] {
     margin: 5px 0;
     box-sizing: border-box;
 }
+body{
+    background-color: #00224e;
+    color: lightgoldenrodyellow;
+}
