@@ -1,6 +1,11 @@
 button{
     background-color: cadetblue;
+    color: white;
 }
 button:hover{
     background-color: darkcyan;
+}
+body{
+    background-color: lightseagreen;
+    color: white;
 }
