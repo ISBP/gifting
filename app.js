@@ -37,7 +37,10 @@ app.use(function(err, req, res, next) {
 
   // render the error page
   res.status(err.status || 500);
-  res.render('error');
+  res.render('failed', {
+    error: err.status,
+    fullError : err.message
+  });
 });
 
 module.exports = app;
