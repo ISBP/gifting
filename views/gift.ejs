@@ -7,7 +7,7 @@
 
 </head>
 <body>
-    <h1>You've received a gift from <%= gifter%>!</h1>
+    <h1><%=recipient %>, you've received a gift from <%= gifter%>!</h1>
     <p>Click the present to claim it!</p>
     <div class="present">
         <img id="top" onclick="openPresent()" src="images/ptop-2.png" alt="Gift!" width="300px"/><br>
@@ -74,7 +74,7 @@
             }
             if("<%=code%>".length !== 0)
             {
-                document.getElementById("code").removeAttribute("hidden")
+                document.getElementById("claim").removeAttribute("hidden")
             }
         }
 
