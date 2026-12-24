@@ -61,8 +61,11 @@
         async function loadGift()
         {
             const giftImage = document.getElementById("gift-image");
-            giftImage.removeAttribute("hidden")
-            giftImage.classList.add("fade-in-up")
+            if("<%=giftImage%>".length !== 0)
+            {
+                giftImage.removeAttribute("hidden")
+                giftImage.classList.add("fade-in-up")
+            }
             await sleep(250);
             if("<%=link%>".length !== 0)
             {
