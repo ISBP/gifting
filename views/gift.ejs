@@ -18,7 +18,7 @@
 
     <a id="link" href="<%=link%>" hidden>Click me to open!</a>
     <p id="claim" hidden>Claim Code: <code><%=code%></code></p>
-    <p id="message" hidden><%=message%></p>
+    <p id="message" hidden><%-message%></p>
     </div>
     <script>
         let presentTop = document.getElementById("top");
@@ -71,7 +71,7 @@
             {
                 document.getElementById("link").removeAttribute("hidden")
             }
-            if("<%=message%>".length !== 0)
+            if("<%-message%>".length !== 0)
             {
                 document.getElementById("message").removeAttribute("hidden")
             }
