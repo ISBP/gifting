@@ -4,7 +4,9 @@
     <title>You've got a gift!</title>
     <link rel='stylesheet' href='/stylesheets/style.css' />
     <%- include(theme); -%>
-
+    <meta name="title" content="You've received a gift!">
+    <meta name="description" content="You've received a gift from <%= gifter%>!">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 <body>
     <h1><%=recipient %>, you've received a gift from <%= gifter%>!</h1>
@@ -15,7 +17,6 @@
     </div>
     <div class="gift">
     <img src="<%=giftImage%>" alt="Gift Image" id="gift-image" style="padding-top: 150px" width="400px" hidden/><br>
-
     <a id="link" href="<%=link%>" hidden>Click me to open!</a>
     <p id="claim" hidden>Claim Code: <code><%=code%></code></p>
     <p id="message" hidden><%-message%></p>
